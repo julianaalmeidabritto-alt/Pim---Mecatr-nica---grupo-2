@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Retroescavadeira Nano",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-nano", "id": "nano", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-power-supply", "id": "psu", "top": -140, "left": -180, "attrs": { "voltage": "5" } },
+
+    { "type": "wokwi-servo", "id": "rodaAntEsq", "top": -160, "left": 220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "rodaAntDir", "top": -110, "left": 220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "rodaPosEsq", "top": -60, "left": 220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "rodaPosDir", "top": -10, "left": 220, "attrs": {} },
+
+    { "type": "wokwi-servo", "id": "lancaFrontal", "top": 40, "left": 220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "paFrontal", "top": 90, "left": 220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "lancaTraseira", "top": 140, "left": 220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "paTraseira", "top": 190, "left": 220, "attrs": {} },
+
+    { "type": "wokwi-hc-sr04", "id": "ultrassom", "top": -150, "left": 20, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 160, "left": -140, "attrs": {} }
+  ],
+  "connections": [
+    [ "psu:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "nano:GND.1", "nano:GND.2", "black", [ "v0" ] ],
+
+    [ "rodaAntEsq:PWM", "nano:2", "orange", [ "v0" ] ],
+    [ "rodaAntDir:PWM", "nano:3", "orange", [ "v0" ] ],
+    [ "rodaPosEsq:PWM", "nano:4", "orange", [ "v0" ] ],
+    [ "rodaPosDir:PWM", "nano:5", "orange", [ "v0" ] ],
+    [ "lancaFrontal:PWM", "nano:6", "orange", [ "v0" ] ],
+    [ "paFrontal:PWM", "nano:7", "orange", [ "v0" ] ],
+    [ "lancaTraseira:PWM", "nano:8", "orange", [ "v0" ] ],
+    [ "paTraseira:PWM", "nano:9", "orange", [ "v0" ] ],
+
+    [ "rodaAntEsq:V+", "psu:VCC", "red", [ "v0" ] ],
+    [ "rodaAntDir:V+", "psu:VCC", "red", [ "v0" ] ],
+    [ "rodaPosEsq:V+", "psu:VCC", "red", [ "v0" ] ],
+    [ "rodaPosDir:V+", "psu:VCC", "red", [ "v0" ] ],
+    [ "lancaFrontal:V+", "psu:VCC", "red", [ "v0" ] ],
+    [ "paFrontal:V+", "psu:VCC", "red", [ "v0" ] ],
+    [ "lancaTraseira:V+", "psu:VCC", "red", [ "v0" ] ],
+    [ "paTraseira:V+", "psu:VCC", "red", [ "v0" ] ],
+
+    [ "rodaAntEsq:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "rodaAntDir:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "rodaPosEsq:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "rodaPosDir:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "lancaFrontal:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "paFrontal:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "lancaTraseira:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "paTraseira:GND", "nano:GND.1", "black", [ "v0" ] ],
+
+    [ "ultrassom:VCC", "nano:5V", "red", [ "v0" ] ],
+    [ "ultrassom:GND", "nano:GND.1", "black", [ "v0" ] ],
+    [ "ultrassom:TRIG", "nano:A0", "green", [ "v0" ] ],
+    [ "ultrassom:ECHO", "nano:A1", "blue", [ "v0" ] ],
+
+    [ "buzzer:1", "nano:A2", "yellow", [ "v0" ] ],
+    [ "buzzer:2", "nano:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

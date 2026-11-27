@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "retroescavadeira/build/arduino.avr.nano/retroescavadeira.ino.hex"
+elf = "retroescavadeira/build/arduino.avr.nano/retroescavadeira.ino.elf"
