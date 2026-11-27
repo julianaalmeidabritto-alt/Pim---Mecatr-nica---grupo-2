@@ -221,11 +221,11 @@ fun maxTime(tE, durE, tG, durG) = Int.max(tE + durE, tG + durG);
    - Saída: `("C1", FIM, [NSA], 0, 10)` *(tempo total do ciclo: 10 u.t.)*
 # Simulação da Retroescavadeira (4-DOF) — Wokwi
 
-Projeto da Fase 2 desenvolvido para a disciplina de **Projeto Integrado Multidisciplinar (PIM)** em Mecatrônica, simulando uma retroescavadeira articulada de 4 graus de liberdade (4-DOF) controlada por **Arduino Nano** no ambiente **Wokwi**.
+Projeto da Fase 2 desenvolvido para a disciplina de **Projeto Integrado Multidisciplinar (PIM)** em Mecatrónica, simulando uma retroescavadeira articulada de 4 graus de liberdade (4-DOF) controlada por **Arduino Nano** no ambiente **Wokwi**.
 
 ## Estrutura no repositório
 
-Esta pasta contém os arquivos da simulação do Wokwi dentro de `Fase2_Retro/wokwi/`:
+Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase2_Retro/wokwi/`:
 
 - `Fase2_Retro/wokwi/retroescavadeira.ino`: código-fonte em C++ para o Arduino Nano.
 - `Fase2_Retro/wokwi/diagrama.json`: descrição do circuito e componentes no Wokwi *(confirme se deve ser renomeado para `diagram.json` ao executar a simulação)*.
@@ -236,17 +236,17 @@ Esta pasta contém os arquivos da simulação do Wokwi dentro de `Fase2_Retro/wo
 ## Arquitetura e funcionamento
 
 - **Máquina de estados não bloqueante (`millis()`):** executa o ciclo automático de 7 etapas com retorno à posição neutra (`90°`) sem travar o loop principal.
-- **Controle via Serial:** envia `A` para iniciar ou retomar o ciclo e `P` para pausar.
-- **Detecção de obstáculo:** o sensor ultrassônico HC-SR04 monitora obstáculos e interrompe as rodas durante o giro até o caminho ficar livre.
+- **Controlo via Serial:** envia `A` para iniciar ou retomar o ciclo e `P` para pausar.
+- **Deteção de obstáculo:** o sensor ultrassónico HC-SR04 monitoriza obstáculos e interrompe as rodas durante o giro até o caminho ficar livre.
 - **Sinalização sonora:** buzzer indica eventos/conclusão do ciclo conforme a lógica do firmware.
 
 ## Conexões principais
 
-| Componente | Conexão principal | Observação |
+| Componente | Ligação principal | Observação |
 | :--- | :--- | :--- |
 | **8 Servomotores** | Sinais nos pinos digitais `2`–`9` (Arduino Nano) | Fonte externa dedicada (`5V–6V`) + `GND` comum |
-| **Sensor HC-SR04** | `VCC` (`5V`), `GND`, `TRIG` e `ECHO` | Detecção de obstáculo durante o giro |
+| **Sensor HC-SR04** | `VCC` (`5V`), `GND`, `TRIG` e `ECHO` | Deteção de obstáculo durante o giro |
 | **Buzzer** | Pino digital (`PINO_BUZZER`) + `GND` | Aviso sonoro |
-| **Comunicação Serial** | Conexão USB / Monitor Serial | Comandos `A` (iniciar/retomar) e `P` (pausar) |
+| **Comunicação Serial** | Ligação USB / Monitor Serial | Comandos `A` (iniciar/retomar) e `P` (pausar) |
 
-> **Nota de montagem física:** utilize sempre uma fonte externa de `5V–6V` para os servomotores com **`GND` comum** ligado ao Arduino Nano.
+> **Nota de montagem física:** utiliza sempre uma fonte externa de `5V–6V` para os servomotores com **`GND` comum** ligado ao Arduino Nano.
