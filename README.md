@@ -219,6 +219,7 @@ fun maxTime(tE, durE, tG, durG) = Int.max(tE + durE, tG + durG);
    - Saída: `("C1", DESPEJAR, [CIL_CONCHA], 2, 8)` *(início em t = 8 u.t., duração: 2 u.t.)*
 6. **Transição `>Fim` — Encerramento (`FIM`):**
    - Saída: `("C1", FIM, [NSA], 0, 10)` *(tempo total do ciclo: 10 u.t.)*
+     
 # Simulação da Retroescavadeira (4-DOF) — Wokwi
 
 Projeto da Fase 2 desenvolvido para a disciplina de **Projeto Integrado Multidisciplinar (PIM)** em Mecatrónica, simulando uma retroescavadeira articulada de 4 graus de liberdade (4-DOF) controlada por **Arduino Nano** no ambiente **Wokwi**.
@@ -228,7 +229,7 @@ Projeto da Fase 2 desenvolvido para a disciplina de **Projeto Integrado Multidis
 Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase2_Retro/wokwi/`:
 
 - `Fase2_Retro/wokwi/retroescavadeira.ino`: código-fonte em C++ para o Arduino Nano.
-- `Fase2_Retro/wokwi/diagrama.json`: descrição do circuito e componentes no Wokwi *(confirme se deve ser renomeado para `diagram.json` ao executar a simulação)*.
+- `Fase2_Retro/wokwi/diagram.json`: execução da simulaçao
 - `Fase2_Retro/wokwi/wokwi.toml`: configuração do simulador Wokwi e caminhos do firmware compilado.
 - `Fase2_Retro/wokwi/README.md`: documentação do projeto e resumo das conexões.
 - `Fase2_Retro/wokwi/Gravação de Tela 2026-11-27 004501.mp4` e `Fase2_Retro/wokwi/Gravação de Tela 2026-11-27 011313.mp4`: vídeos da simulação em execução.
