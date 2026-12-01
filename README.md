@@ -277,3 +277,7 @@ Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase2_Retro/w
 * **Alimentação dedicada:** Nunca alimente os 8 servomotores pelo pino `5V` do Arduino Nano ou pela USB.
 * **`GND` comum obrigatório:** Mantenha o `GND` da fonte externa de `5V–6V` interligado ao `GND` do Arduino Nano.
 * **Desacoplamento:** Conecte o capacitor eletrolítico de `470 µF` a `1000 µF` (`16V`) em paralelo na alimentação dos servos, respeitando a polaridade (`-` no `GND`).
+
+### Modelagem Mecânica 3D (Fusion 360)
+
+A modelagem mecânica do projeto da retroescavadeira (escala 1:25) está reunida na pasta do Fusion 360 em um arquivo consolidado no formato `.dwg` (`[nome_do_arquivo].dwg`), contemplando o conjunto estrutural e os componentes planejados para a montagem e impressão 3D em PLA (chassi, rodas, cabine, lanças frontal e traseira, caçambas/conchas, suportes e fixações).
