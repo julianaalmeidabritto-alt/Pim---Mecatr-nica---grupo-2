@@ -240,13 +240,35 @@ Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase2_Retro/w
 - **Deteção de obstáculo:** o sensor ultrassónico HC-SR04 monitoriza obstáculos e interrompe as rodas durante o giro até o caminho ficar livre.
 - **Sinalização sonora:** buzzer indica eventos/conclusão do ciclo conforme a lógica do firmware.
 
-## Conexões principais
+## 🔌 Diagrama de Conexões (Pinout — Arduino Nano)
 
-| Componente | Ligação principal | Observação |
-| :--- | :--- | :--- |
-| **8 Servomotores** | Sinais nos pinos digitais `2`–`9` (Arduino Nano) | Fonte externa dedicada (`5V–6V`) + `GND` comum |
-| **Sensor HC-SR04** | `VCC` (`5V`), `GND`, `TRIG` e `ECHO` | Deteção de obstáculo durante o giro |
-| **Buzzer** | Pino digital (`PINO_BUZZER`) + `GND` | Aviso sonoro |
-| **Comunicação Serial** | Ligação USB / Monitor Serial | Comandos `A` (iniciar/retomar) e `P` (pausar) |
+### 1. Servomotores SG90 (Pinos Digitais `D2` a `D9`)
 
-> **Nota de montagem física:** utiliza sempre uma fonte externa de `5V–6V` para os servomotores com **`GND` comum** ligado ao Arduino Nano.
+| Pino Arduino Nano | Componente | Tipo / Especificação | Função na Retroescavadeira | Alimentação (`VCC` / `GND`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **`D2` – `D5`** | 4x Micro Servos SG90 | `360°` (Rotação contínua) | Deslocamento / tração das rodas *(interrompido pelo HC-SR04 durante o giro)* | **VCC:** Fonte externa `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D6` – `D9`** | 4x Micro Servos SG90 | `180°` (Posicional) | Giro da torre, braço, lança e concha *(ciclo de 7 etapas / neutro em `90°`)* | **VCC:** Fonte externa `5V–6V` \| **GND:** Fonte + `GND` comum |
+
+> **Nota:** Confira no `setup()` do arquivo `retroescavadeira.ino` (linhas `.attach(...)`) a ordem exata de cada articulação entre os pinos `D2` e `D9`.
+
+---
+
+### 2. Sensores, Sinalização e Alimentação
+
+| Componente | Pino do Módulo | Conexão no Arduino Nano / Circuito | Observação Técnica |
+| :--- | :--- | :--- | :--- |
+| **Sensor Ultrassônico HC-SR04** | `VCC` | Pino `5V` do Arduino Nano | Alimentação lógica estável em `5V` |
+| **Sensor Ultrassônico HC-SR04** | `GND` | Pino `GND` do Arduino Nano | Referência comum do circuito |
+| **Sensor Ultrassônico HC-SR04** | `TRIG` | Pino digital configurado no `.ino` *(ex.: `D10`)* | Disparo do pulso ultrassônico |
+| **Sensor Ultrassônico HC-SR04** | `ECHO` | Pino digital configurado no `.ino` *(ex.: `D11`)* | Leitura do retorno para detecção de obstáculos |
+| **Módulo Buzzer 5V Ativo** | `+` / `S` (Sinal) | Pino digital configurado no `.ino` *(ex.: `D12`)* | Alertas sonoros de eventos e conclusão do ciclo |
+| **Módulo Buzzer 5V Ativo** | `-` / `GND` | Pino `GND` do Arduino Nano | Referência comum do circuito |
+| **Fonte Externa (`5V–6V`, `3A`)** | `+` (`VCC`) | Barramento positivo dos 8 servos *(e capacitor `470µF–1000µF / 16V`)* | **Não ligar** ao pino `5V` do Arduino Nano |
+| **Fonte Externa (`5V–6V`, `3A`)** | `-` (`GND`) | Barramento negativo dos servos + **`GND` do Arduino Nano** | **`GND` comum obrigatório** para referência do sinal PWM |
+
+---
+
+### ⚠️ Precauções de Segurança na Montagem Física
+* **Alimentação dedicada:** Nunca alimente os 8 servomotores pelo pino `5V` do Arduino Nano ou pela porta USB.
+* **`GND` comum obrigatório:** Interligue o `GND` da fonte externa de `5V–6V` ao `GND` do Arduino Nano para evitar trepidações ou falhas nos sinais PWM.
+* **Estabilização elétrica:** Utilize um capacitor eletrolítico de `470 µF` a `1000 µF` (`16V`) em paralelo na linha de `5V–6V` dos servos (respeitando a polaridade) para absorver picos de corrente.
