@@ -242,33 +242,38 @@ Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase2_Retro/w
 
 ## 🔌 Diagrama de Conexões (Pinout — Arduino Nano)
 
-### 1. Servomotores SG90 (Pinos Digitais `D2` a `D9`)
+### 1. Servomotores SG90 (`D2` a `D9`)
 
-| Pino Arduino Nano | Componente | Tipo / Especificação | Função na Retroescavadeira | Alimentação (`VCC` / `GND`) |
+| Pino Arduino Nano | Objeto no Código | Tipo de Servo | Função / Movimento | Alimentação (`VCC` / `GND`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **`D2` – `D5`** | 4x Micro Servos SG90 | `360°` (Rotação contínua) | Deslocamento / tração das rodas *(interrompido pelo HC-SR04 durante o giro)* | **VCC:** Fonte externa `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`D6` – `D9`** | 4x Micro Servos SG90 | `180°` (Posicional) | Giro da torre, braço, lança e concha *(ciclo de 7 etapas / neutro em `90°`)* | **VCC:** Fonte externa `5V–6V` \| **GND:** Fonte + `GND` comum |
-
-> **Nota:** Confira no `setup()` do arquivo `retroescavadeira.ino` (linhas `.attach(...)`) a ordem exata de cada articulação entre os pinos `D2` e `D9`.
+| **`D2`** | `rodaAntEsq` | SG90 `360°` | Roda anterior esquerda (`90°` parado; bloqueada em alerta de obstáculo) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D3`** | `rodaAntDir` | SG90 `360°` | Roda anterior direita (`90°` parado; bloqueada em alerta de obstáculo) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D4`** | `rodaPosEsq` | SG90 `360°` | Roda posterior esquerda (`90°` parado; bloqueada em alerta de obstáculo) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D5`** | `rodaPosDir` | SG90 `360°` | Roda posterior direita (`90°` parado; bloqueada em alerta de obstáculo) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D6`** | `lancaFrontal` | SG90 `180°` | Lança frontal (`angLancaF`, neutro em `90°`, ciclo de 7 etapas / ajuste `W`/`w`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D7`** | `paFrontal` | SG90 `180°` | Pá frontal (`angPaF`, neutro em `90°`, ciclo de 7 etapas / ajuste `U`/`u`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D8`** | `lancaTraseira` | SG90 `180°` | Lança traseira (`angLancaT`, neutro em `90°`, ciclo de 7 etapas / ajuste `V`/`v`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
+| **`D9`** | `paTraseira` | SG90 `180°` | Pá traseira (`angPaT`, neutro em `90°`, ciclo de 7 etapas / ajuste `X`/`x`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
 
 ---
 
-### 2. Sensores, Sinalização e Alimentação
+### 2. Bluetooth, Sensor Ultrassônico, Buzzer e Alimentação
 
-| Componente | Pino do Módulo | Conexão no Arduino Nano / Circuito | Observação Técnica |
+| Componente / Módulo | Pino / Terminal | Conexão no Circuito | Função no Código |
 | :--- | :--- | :--- | :--- |
-| **Sensor Ultrassônico HC-SR04** | `VCC` | Pino `5V` do Arduino Nano | Alimentação lógica estável em `5V` |
-| **Sensor Ultrassônico HC-SR04** | `GND` | Pino `GND` do Arduino Nano | Referência comum do circuito |
-| **Sensor Ultrassônico HC-SR04** | `TRIG` | Pino digital configurado no `.ino` *(ex.: `D10`)* | Disparo do pulso ultrassônico |
-| **Sensor Ultrassônico HC-SR04** | `ECHO` | Pino digital configurado no `.ino` *(ex.: `D11`)* | Leitura do retorno para detecção de obstáculos |
-| **Módulo Buzzer 5V Ativo** | `+` / `S` (Sinal) | Pino digital configurado no `.ino` *(ex.: `D12`)* | Alertas sonoros de eventos e conclusão do ciclo |
-| **Módulo Buzzer 5V Ativo** | `-` / `GND` | Pino `GND` do Arduino Nano | Referência comum do circuito |
-| **Fonte Externa (`5V–6V`, `3A`)** | `+` (`VCC`) | Barramento positivo dos 8 servos *(e capacitor `470µF–1000µF / 16V`)* | **Não ligar** ao pino `5V` do Arduino Nano |
-| **Fonte Externa (`5V–6V`, `3A`)** | `-` (`GND`) | Barramento negativo dos servos + **`GND` do Arduino Nano** | **`GND` comum obrigatório** para referência do sinal PWM |
+| **Bluetooth (`SoftwareSerial`)** | `D10` (`RX` do Nano) | `TX` do módulo Bluetooth | Recebe comandos (`F`, `B`, `L`, `R`, `S`, `A`, `P`/`p`, `1`–`4`, `W`/`w`, `U`/`u`, `V`/`v`, `X`/`x`) |
+| **Bluetooth (`SoftwareSerial`)** | `D11` (`TX` do Nano) | `RX` do módulo Bluetooth *(usar divisor resistivo se módulo for `3,3V`)* | Envio de dados seriais do Arduino para o módulo |
+| **Sensor Ultrassônico HC-SR04** | `TRIG` | `A0` (`PINO_TRIG`) | Pulso de disparo para leitura de distância a cada `80 ms` |
+| **Sensor Ultrassônico HC-SR04** | `ECHO` | `A1` (`PINO_ECHO`) | Mede o eco (`< 15 cm` ativa alerta e trava rodas; libera em `>= 20 cm`) |
+| **Sensor Ultrassônico HC-SR04** | `VCC` / `GND` | `5V` do Nano / `GND` comum | Alimentação lógica e referência comum |
+| **Módulo Buzzer 5V Ativo** | Sinal (`+` / `S`) | `A2` (`PINO_BUZZER`) | Bipe intermitente (`1400 Hz` / `200 ms`) no alerta e bipe final (`1600 Hz` / `120 ms`) |
+| **Módulo Buzzer 5V Ativo** | `-` / `GND` | `GND` comum | Referência comum do circuito |
+| **Fonte Externa (`5V–6V`, `3A`)** | `+` (`VCC`) | Barramento dos 8 servos + capacitor `470µF–1000µF / 16V` (`+`) | Alimentação exclusiva dos servos (**não** ligar ao `5V` do Nano) |
+| **Fonte Externa (`5V–6V`, `3A`)** | `-` (`GND`) | Barramento dos servos + capacitor (`-`, faixa clara) + `GND` do Nano | **`GND` comum obrigatório** para referência do sinal PWM |
 
 ---
 
 ### ⚠️ Precauções de Segurança na Montagem Física
-* **Alimentação dedicada:** Nunca alimente os 8 servomotores pelo pino `5V` do Arduino Nano ou pela porta USB.
-* **`GND` comum obrigatório:** Interligue o `GND` da fonte externa de `5V–6V` ao `GND` do Arduino Nano para evitar trepidações ou falhas nos sinais PWM.
-* **Estabilização elétrica:** Utilize um capacitor eletrolítico de `470 µF` a `1000 µF` (`16V`) em paralelo na linha de `5V–6V` dos servos (respeitando a polaridade) para absorver picos de corrente.
+* **Alimentação dedicada:** Nunca alimente os 8 servomotores pelo pino `5V` do Arduino Nano ou pela USB.
+* **`GND` comum obrigatório:** Mantenha o `GND` da fonte externa de `5V–6V` interligado ao `GND` do Arduino Nano.
+* **Desacoplamento:** Conecte o capacitor eletrolítico de `470 µF` a `1000 µF` (`16V`) em paralelo na alimentação dos servos, respeitando a polaridade (`-` no `GND`).
