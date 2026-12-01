@@ -280,4 +280,4 @@ Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase2_Retro/w
 
 ### Modelagem Mecânica 3D (Fusion 360)
 
-A modelagem mecânica do projeto da retroescavadeira (escala 1:25) está reunida na pasta do Fusion 360 em um arquivo consolidado no formato `.dwg` (`[nome_do_arquivo].dwg`), contemplando o conjunto estrutural e os componentes planejados para a montagem e impressão 3D em PLA (chassi, rodas, cabine, lanças frontal e traseira, caçambas/conchas, suportes e fixações).
+A modelagem mecânica do projeto da retroescavadeira (escala 1:25) está reunida na pasta do Fusion 360 em um arquivo consolidado no formato `.dwg`, contemplando o conjunto estrutural e os componentes planejados para a montagem e impressão 3D em PLA (chassi, rodas, cabine, lanças frontal e traseira, caçambas/conchas, suportes e fixações).
