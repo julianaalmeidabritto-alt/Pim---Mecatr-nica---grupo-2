@@ -19,15 +19,48 @@ Projeto Integrado Multidisciplinar com o robô bípede Otto DIY e prototipagem d
 
 ---
 
+## 🗂️ Estrutura do Repositório
+
+```text
+Pim---Mecatronica---grupo-2/
+├── README.md
+│
+├── Fase-1_Otto/                         # Robô bípede Otto DIY
+│   ├── codigo/
+│   │   └── OttoS_BLE.ino                # Firmware (Arduino Nano + Bluetooth)
+│   ├── relatorios/                      # Relatórios AV1_P1 a AV1_P4
+│   └── redes-de-petri/
+│       ├── danca/                       # Valsa do Otto (HPSim)
+│       └── aplicacao-engenharia/        # Sistema de Vigilância Otto
+│
+└── Fase-2_Retroescavadeira/             # Retroescavadeira 4-DoF
+    ├── documentos/                      # Proposta, Arquitetura, Viabilidade e Relatório de Redes de Petri (PDF)
+    ├── codigo-python/                   # rede_petri.py + saída da simulação
+    ├── redes-de-petri/                  # Modelos HPSim (.hps) e CPN Tools (.cpn)
+    ├── modelagem-3d/                    # Fusion 360: .dwg, .obj e stl/ (peças para impressão 3D)
+    ├── wokwi-arduino-nano/              # Simulação com Arduino Nano (8 servos, HC-SR04, buzzer, Bluetooth)
+    │   ├── retroescavadeira.ino
+    │   ├── diagram.json
+    │   ├── wokwi.toml
+    │   └── videos/
+    └── wokwi-esp32/                     # Simulação com ESP32 (6 servos, controle pelo Monitor Serial)
+        ├── sketch.ino
+        ├── diagram.json
+        ├── libraries.txt
+        └── captura-simulacao.png
+```
+
+---
+
 ## 🤖 Fase 1: Montagem, programação e modelagem do Otto
 
 Montagem do robô Otto DIY com Arduino Nano, shield de expansão, 4 servomotores SG90, sensor ultrassônico HC-SR04 e buzzer, com estrutura impressa em 3D.
 
-### Estrutura de Arquivos (`fase-1/`)
-- `fase-1/relatorios/`: relatórios técnicos `AV1_P1` a `AV1_P4` (montagem, ligações, calibração e testes, modelagem da dança).
-- `fase-1/codigo/`: código `OttoS_BLE.ino` gravado no robô (Arduino Nano), com controle por Bluetooth e três funções novas: valsa (Rede de Petri), corrida de obstáculos e inspetor com sensor ultrassônico (estados, alerta sonoro e botão virtual por proximidade).
-- `fase-1/Rede petri danca/`: Rede de Petri da *"Valsa do Otto"* (arquivo HPSim).
-- `fase-1/Rede petri aplicacao na engenharia/`: Rede de Petri do *Sistema de Vigilância Otto* (mapeamento, vigilância e alerta).
+### Estrutura de Arquivos (`Fase-1_Otto/`)
+- `Fase-1_Otto/relatorios/`: relatórios técnicos `AV1_P1` a `AV1_P4` (montagem, ligações, calibração e testes, modelagem da dança).
+- `Fase-1_Otto/codigo/`: código `OttoS_BLE.ino` gravado no robô (Arduino Nano), com controle por Bluetooth e três funções novas: valsa (Rede de Petri), corrida de obstáculos e inspetor com sensor ultrassônico (estados, alerta sonoro e botão virtual por proximidade).
+- `Fase-1_Otto/redes-de-petri/danca/`: Rede de Petri da *"Valsa do Otto"* (arquivo HPSim).
+- `Fase-1_Otto/redes-de-petri/aplicacao-engenharia/`: Rede de Petri do *Sistema de Vigilância Otto* (mapeamento, vigilância e alerta).
 
 ### Vídeos dos Testes
 - [Vídeo 1 — Teste de movimentação e sensores](https://drive.google.com/file/d/1ZWeRxMEs-itds_s8hMKcQkS-vprJxjhR/view)
@@ -47,13 +80,13 @@ O projeto consiste na concepção e no detalhamento de uma **Retroescavadeira Me
 
 ---
 
-### 📑 Estrutura da Documentação (`fase-2/documentos/`)
+### 📑 Estrutura da Documentação (`Fase-2_Retroescavadeira/documentos/`)
 
 | Arquivo | Tópico | Descrição do conteúdo |
 | :--- | :--- | :--- |
 | 📄 `Proposta do Projeto (Tópico 2) (1).pdf` | **2. Proposta do Projeto** | Problema na Engenharia Civil, objetivos, solução mecânica (PLA, tirantes de aço inox Ø1,5 mm, juntas, giro da torre e caçamba em V), modelagem preliminar no Fusion 360 e funcionalidades esperadas. |
 | 📄 `Arquitetura Mecatrônica do Sistema (Tópico 3)...pdf` | **3. Arquitetura Mecatrônica** | Componentes e materiais (Arduino Nano, servos MG995/SG90, sensor HC-SR04, eixos M3 e buchas de latão), diagrama de blocos e integração entre mecânica, eletrônica, controle e segurança. |
-| 🔷 `Rede_Petri_Retroescavadeira.hps` | **4. Modelagem inicial** | Rede de Petri do ciclo da retroescavadeira (arquivo HPSim na pasta `simulacoes`). O diagrama funcional encontra-se detalhado no tópico 3. |
+| 🔷 `Rede_Petri_Retro.hps` | **4. Modelagem inicial** | Rede de Petri do ciclo da retroescavadeira (arquivo HPSim na pasta `redes-de-petri`). O diagrama funcional encontra-se detalhado no tópico 3. |
 | 📄 `Viabilidade do Projeto (Tópico 5).pdf` | **5. Viabilidade do Projeto** | Justificativa dos materiais (PLA, aço inox M3, servos MG995/SG90, Arduino), recursos disponíveis no INOVAMECH, tempo estimado de impressão 3D (18 a 22 horas), ciclo PIM de execução e ações preventivas (capacitores de 470 µF e lubrificação com PTFE). |
 
 ---
@@ -72,12 +105,12 @@ O projeto consiste na concepção e no detalhamento de uma **Retroescavadeira Me
 
 Documentação técnica das modelagens, formulação matricial e simulações computacionais desenvolvidas para o ciclo operacional do braço mecânico articulado (retroescavadeira).
 
-### Estrutura de Arquivos (`fase-2/`)
-- 📄 `fase-2/documentos/Relatório Técnico - Redes de Petri .pdf` — Relatório técnico completo contendo a formulação matemática, modelagem no HPSim, simulação em Python e modelagem de alto nível no CPN Tools.
-- 🐍 `fase-2/codigo-python/rede_petri.py` — Script em Python (NumPy) para cálculo das matrizes e simulação da evolução das marcações (`M0` a `M5`).
-- 🖼️ `fase-2/codigo-python/rede_petri.re..png` — Captura da saída de execução no terminal validando as matrizes `Pre`, `Post`, `C` e a evolução das marcações.
-- 🔷 `fase-2/simulacoes/Rede Petri _Retro.hps` — Modelagem da Rede de Petri Lugar-Transição no software **HPSim**.
-- 🎨 `fase-2/simulacoes/Rede Petri_Escavadeira_Final_colorida.cpn` — Modelagem da Rede de Petri Colorida no software **CPN Tools**.
+### Estrutura de Arquivos (`Fase-2_Retroescavadeira/`)
+- 📄 `Fase-2_Retroescavadeira/documentos/Relatório Técnico - Redes de Petri.pdf` — Relatório técnico completo contendo a formulação matemática, modelagem no HPSim, simulação em Python e modelagem de alto nível no CPN Tools.
+- 🐍 `Fase-2_Retroescavadeira/codigo-python/rede_petri.py` — Script em Python (NumPy) para cálculo das matrizes e simulação da evolução das marcações (`M0` a `M5`).
+- 🖼️ `Fase-2_Retroescavadeira/codigo-python/rede_petri_saida.png` — Captura da saída de execução no terminal validando as matrizes `Pre`, `Post`, `C` e a evolução das marcações.
+- 🔷 `Fase-2_Retroescavadeira/redes-de-petri/Rede_Petri_Retro.hps` — Modelagem da Rede de Petri Lugar-Transição no software **HPSim**.
+- 🎨 `Fase-2_Retroescavadeira/redes-de-petri/Rede_Petri_Escavadeira_Final_colorida.cpn` — Modelagem da Rede de Petri Colorida no software **CPN Tools**.
 
 ---
 
@@ -110,7 +143,7 @@ Rede composta por **6 lugares** (`P1` a `P6`) e **5 transições** (`T1` a `T5`)
 
 ```bash
 pip install numpy
-python fase-2/codigo-python/rede_petri.py
+python Fase-2_Retroescavadeira/codigo-python/rede_petri.py
 ```
 
 <details>
@@ -175,7 +208,7 @@ for k, t in enumerate(["T1", "T2", "T3", "T4", "T5"], start=1):
 
 #### Saída da Simulação Computacional
 
-![Saída da execução do script rede_petri.py](fase-2/codigo-python/rede_petri.re..png)
+![Saída da execução do script rede_petri.py](Fase-2_Retroescavadeira/codigo-python/rede_petri_saida.png)
 
 ---
 
@@ -226,13 +259,12 @@ Projeto da Fase 2 desenvolvido para a disciplina de **Projeto Integrado Multidis
 
 ## Estrutura no repositório
 
-Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase2_Retro/wokwi/`:
+Esta pasta contém os ficheiros da simulação do Wokwi dentro de `Fase-2_Retroescavadeira/wokwi-arduino-nano/`:
 
-- `Fase2_Retro/wokwi/retroescavadeira.ino`: código-fonte em C++ para o Arduino Nano.
-- `Fase2_Retro/wokwi/diagram.json`: execução da simulaçao
-- `Fase2_Retro/wokwi/wokwi.toml`: configuração do simulador Wokwi e caminhos do firmware compilado.
-- `Fase2_Retro/wokwi/README.md`: documentação do projeto e resumo das conexões.
-- `Fase2_Retro/wokwi/Gravação de Tela 2026-11-27 004501.mp4` e `Fase2_Retro/wokwi/Gravação de Tela 2026-11-27 011313.mp4`: vídeos da simulação em execução.
+- `Fase-2_Retroescavadeira/wokwi-arduino-nano/retroescavadeira.ino`: código-fonte em C++ para o Arduino Nano.
+- `Fase-2_Retroescavadeira/wokwi-arduino-nano/diagram.json`: execução da simulaçao
+- `Fase-2_Retroescavadeira/wokwi-arduino-nano/wokwi.toml`: configuração do simulador Wokwi e caminhos do firmware compilado.
+- `Fase-2_Retroescavadeira/wokwi-arduino-nano/videos/simulacao-1.mp4` e `.../videos/simulacao-2.mp4`: vídeos da simulação em execução.
 
 ## Arquitetura e funcionamento
 
@@ -287,18 +319,19 @@ A modelagem mecânica do projeto da retroescavadeira (escala 1:25) está reunida
 
 # Simulação da Retroescavadeira (4-DOF) — Wokwi (ESP32)
 
-Segunda versão da simulação da Fase 2, com a mesma retroescavadeira articulada de 4 graus de liberdade (4-DOF), agora controlada por um **ESP32** no ambiente **Wokwi**. A lógica do ciclo é a mesma da versão com Arduino Nano; muda a plataforma de controle, os pinos (GPIO) e a biblioteca de servos.
+Segunda versão da simulação da Fase 2, agora com um **ESP32 (DevKit C V4)** no ambiente **Wokwi**. É uma versão de teste da lógica do robô: os canais que no robô real passam por uma placa **PCA9685** (e controle por Wi-Fi) são ligados diretamente a GPIOs do ESP32, e o controle é feito pelo **Monitor Serial** do Wokwi.
 
 ## Estrutura no repositório
 
-Arquivos da simulação do Wokwi com ESP32 em `Fase2_Retro/wokwi-esp32/`:
+Arquivos em `Fase-2_Retroescavadeira/wokwi-esp32/`:
 
-- `Fase2_Retro/wokwi-esp32/retroescavadeira_esp32.ino`: código-fonte em C++ para o ESP32.
-- `Fase2_Retro/wokwi-esp32/diagram.json`: diagrama do circuito simulado.
-- `Fase2_Retro/wokwi-esp32/wokwi.toml`: configuração do simulador e caminhos do firmware compilado.
-- `Fase2_Retro/wokwi-esp32/libraries.txt`: bibliotecas usadas (`ESP32Servo`).
-- Vídeos da simulação em execução: *(adicionar nome dos arquivos)*.
+- `Fase-2_Retroescavadeira/wokwi-esp32/sketch.ino`: código-fonte em C++ para o ESP32.
+- `Fase-2_Retroescavadeira/wokwi-esp32/diagram.json`: diagrama do circuito simulado.
+- `Fase-2_Retroescavadeira/wokwi-esp32/libraries.txt`: biblioteca usada (`ESP32Servo`).
+- `Fase-2_Retroescavadeira/wokwi-esp32/captura-simulacao.png`: captura de tela do circuito.
 - Link do projeto no Wokwi: *(adicionar link)*.
+
+![Circuito da simulação no Wokwi com ESP32](Fase-2_Retroescavadeira/wokwi-esp32/captura-simulacao.png)
 
 ## Arduino Nano × ESP32
 
@@ -306,45 +339,44 @@ Arquivos da simulação do Wokwi com ESP32 em `Fase2_Retro/wokwi-esp32/`:
 | :--- | :--- | :--- |
 | Nível lógico | `5V` | `3,3V` |
 | Biblioteca de servos | `Servo.h` | `ESP32Servo.h` |
-| Comunicação sem fio | Módulo Bluetooth externo (`SoftwareSerial`) | Bluetooth/Wi-Fi integrados |
-| Comunicação serial | `Serial` + `SoftwareSerial` | `Serial` e UARTs de hardware |
-| Pinos | `D2`–`D9`, `A0`–`A2` | GPIO *(ver tabela abaixo)* |
+| Servos na simulação | 8 (rodas, lanças e pás) | 6 (4 rodas + 2 lanças) |
+| Sensor / buzzer | HC-SR04 e buzzer | Não incluídos nesta simulação |
+| Controle | Bluetooth (`SoftwareSerial`) e Serial | Monitor Serial do Wokwi |
+| Pinos | `D2`–`D9`, `A0`–`A2` | `GPIO 13, 14, 16, 17, 18, 19` |
 
 ## 🔌 Diagrama de Conexões (Pinout — ESP32)
 
-### 1. Servomotores SG90
-
-| GPIO ESP32 | Objeto no Código | Tipo de Servo | Função / Movimento | Alimentação (`VCC` / `GND`) |
-| :--- | :--- | :--- | :--- | :--- |
-| **`GPIO __`** | `rodaAntEsq` | SG90 `360°` | Roda anterior esquerda (`90°` parado) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`GPIO __`** | `rodaAntDir` | SG90 `360°` | Roda anterior direita (`90°` parado) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`GPIO __`** | `rodaPosEsq` | SG90 `360°` | Roda posterior esquerda (`90°` parado) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`GPIO __`** | `rodaPosDir` | SG90 `360°` | Roda posterior direita (`90°` parado) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`GPIO __`** | `lancaFrontal` | SG90 `180°` | Lança frontal (neutro em `90°`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`GPIO __`** | `paFrontal` | SG90 `180°` | Pá frontal (neutro em `90°`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`GPIO __`** | `lancaTraseira` | SG90 `180°` | Lança traseira (neutro em `90°`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-| **`GPIO __`** | `paTraseira` | SG90 `180°` | Pá traseira (neutro em `90°`) | **VCC:** Fonte `5V–6V` \| **GND:** Fonte + `GND` comum |
-
-### 2. Sensor Ultrassônico, Buzzer e Alimentação
-
-| Componente / Módulo | Pino / Terminal | Conexão no Circuito | Função no Código |
+| GPIO ESP32 | Servo no diagrama | Função / Movimento | Alimentação (`V+` / `GND`) |
 | :--- | :--- | :--- | :--- |
-| **Sensor Ultrassônico HC-SR04** | `TRIG` | `GPIO __` | Pulso de disparo para leitura de distância |
-| **Sensor Ultrassônico HC-SR04** | `ECHO` | `GPIO __` *(usar divisor resistivo: o eco é de `5V` e o ESP32 tolera `3,3V`)* | Mede o eco e ativa o alerta de obstáculo |
-| **Sensor Ultrassônico HC-SR04** | `VCC` / `GND` | `5V` / `GND` comum | Alimentação lógica e referência comum |
-| **Módulo Buzzer 5V Ativo** | Sinal (`+` / `S`) | `GPIO __` | Bipe de alerta e bipe final do ciclo |
-| **Módulo Buzzer 5V Ativo** | `-` / `GND` | `GND` comum | Referência comum do circuito |
-| **Fonte Externa (`5V–6V`, `3A`)** | `+` (`VCC`) | Barramento dos 8 servos + capacitor `470µF–1000µF / 16V` (`+`) | Alimentação exclusiva dos servos (**não** ligar ao pino `5V`/`VIN` do ESP32) |
-| **Fonte Externa (`5V–6V`, `3A`)** | `-` (`GND`) | Barramento dos servos + capacitor (`-`) + `GND` do ESP32 | **`GND` comum obrigatório** para referência do sinal PWM |
+| **`GPIO 13`** | `s_ae` | Roda anterior esquerda (`1500 µs` parada) | **V+:** `5V` do ESP32 \| **GND:** `GND` do ESP32 |
+| **`GPIO 14`** | `s_ad` | Roda anterior direita (`1500 µs` parada) | **V+:** `5V` do ESP32 \| **GND:** `GND` do ESP32 |
+| **`GPIO 16`** | `s_pe` | Roda posterior esquerda (`1500 µs` parada) | **V+:** `5V` do ESP32 \| **GND:** `GND` do ESP32 |
+| **`GPIO 17`** | `s_pd` | Roda posterior direita (`1500 µs` parada) | **V+:** `5V` do ESP32 \| **GND:** `GND` do ESP32 |
+| **`GPIO 18`** | `s_lf` | Lança frontal (neutro em `90°`) | **V+:** `5V` do ESP32 \| **GND:** `GND` do ESP32 |
+| **`GPIO 19`** | `s_lt` | Lança traseira (neutro em `90°`) | **V+:** `5V` do ESP32 \| **GND:** `GND` do ESP32 |
+
+> Nesta versão a pá frontal e a concha traseira são fixas (sem servo), por isso os canais 5 e 7 não têm GPIO.
+
+## Comandos pelo Monitor Serial
+
+Digite uma letra e pressione Enter:
+
+| Comando | Ação |
+| :--- | :--- |
+| `F` `B` `L` `R` `S` | Rodas: frente, trás, esquerda, direita, parar |
+| `q` / `a` | Lança frontal: sobe / desce |
+| `e` / `d` | Lança traseira: sobe / desce |
+| `A` / `P` | Inicia o ciclo automático / pausa |
+| `E` `D` `N` `T` | Escavar, despejar, neutro, transporte |
+| `1` `2` `3` | Velocidade: lenta, média, rápida |
 
 ### ⚠️ Precauções na Montagem Física (ESP32)
-* **Nível lógico:** os pinos do ESP32 operam em `3,3V`; use divisor resistivo ou conversor de nível no `ECHO` do HC-SR04.
-* **Alimentação dedicada:** não alimente os 8 servomotores pelo ESP32 nem pela USB.
-* **`GND` comum obrigatório** entre a fonte externa e o ESP32, com o capacitor de desacoplamento em paralelo nos servos.
-* **Pinos de boot:** evite usar `GPIO 0`, `2`, `12` e `15` para saídas críticas, pois influenciam a inicialização do ESP32.
+* **Alimentação dedicada:** na simulação os servos usam o `5V` do ESP32, mas no robô real use fonte externa (`5V–6V`, `3A`) para os servos, com `GND` comum e capacitor de `470 µF` a `1000 µF` em paralelo.
+* **Nível lógico:** os GPIOs do ESP32 operam em `3,3V`.
+* **Pinos de boot:** evite `GPIO 0`, `2`, `12` e `15` para saídas críticas.
 
 ## Como executar
 
-1. Abra o projeto no Wokwi (link acima) ou importe `diagram.json` e o `.ino` em um novo projeto **ESP32**.
-2. Confirme que a biblioteca `ESP32Servo` está listada em `libraries.txt`.
-3. Inicie a simulação e use o monitor serial: `A` inicia/retoma o ciclo e `P` pausa, como na versão com Arduino Nano.
+1. Abra o projeto no Wokwi (link acima) ou crie um projeto **ESP32** e importe `sketch.ino`, `diagram.json` e `libraries.txt`.
+2. Inicie a simulação.
+3. Abra o Monitor Serial e envie os comandos da tabela acima (`A` inicia o ciclo automático, `P` pausa).
