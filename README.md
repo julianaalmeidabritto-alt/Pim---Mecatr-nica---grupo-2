@@ -1,6 +1,6 @@
 # PIM Mecatrônica - Grupo 2
 
-Projeto Integrado Multidisciplinar com o robô bípede Otto DIY e prototipagem de retroescavadeira articulada.  
+Prototipagem de inovação mecatrônica com o robô bípede Otto DIY e prototipagem de retroescavadeira articulada.  
 **Disciplina:** Informática Aplicada | **Docente:** Prof. Dr. Robson Marinho da Silva | **Instituição:** UNEB — Engenharia Civil
 
 ## 👥 Integrantes
@@ -13,10 +13,6 @@ Projeto Integrado Multidisciplinar com o robô bípede Otto DIY e prototipagem d
 ## 📑 Índice
 - [Fase 1: Robô Otto DIY](#-fase-1-montagem-programação-e-modelagem-do-otto)
 - [Fase 2: Retroescavadeira 4-DoF](#-fase-2-proposta-do-projeto-mecatrônico-retroescavadeira)
-- [Modelagem com Redes de Petri](#-modelagem-com-redes-de-petri--projeto-retroescavadeira)
-  - [Etapa 1: HPSim e Python](#etapa-1-rede-de-petri-lugar-transição-e-álgebra-linear-hpsim--python)
-  - [Etapa 2: CPN Tools](#etapa-2-rede-de-petri-colorida-cpn-tools)
-
 ---
 
 ## 🗂️ Estrutura do Repositório
