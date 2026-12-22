@@ -50,11 +50,12 @@ Pim---Mecatronica---grupo-2/
     │   ├── diagram.json
     │   ├── wokwi.toml
     │   └── videos/
-    └── wokwi-esp32/                     # 6 servos, Monitor Serial
+    └── wokwi-esp32/                     # 6 servos, Monitor Serial e Rede de Petri final
         ├── sketch.ino
         ├── diagram.json
         ├── libraries.txt
-        └── captura-simulacao.png
+        ├── captura-simulacao.png
+        └── Rede_Petri_Robo_Retro_v6_HPSim.pnml
 ```
 
 ---
@@ -134,8 +135,9 @@ Documentação técnica das modelagens, formulação matricial e simulações co
 * 📄 `Fase-2_Retroescavadeira/documentos/Relatório Técnico - Redes de Petri.pdf` — Relatório técnico completo contendo a formulação matemática, modelagem no HPSim, simulação em Python e modelagem de alto nível no CPN Tools.
 * 🐍 `Fase-2_Retroescavadeira/codigo-python/rede_petri.py` — Script em Python (NumPy) para cálculo das matrizes e simulação da evolução das marcações (`M0` a `M5`).
 * 🖼️ `Fase-2_Retroescavadeira/codigo-python/rede_petri_saida.png` — Captura da saída de execução no terminal validando as matrizes `Pre`, `Post`, `C` e a evolução das marcações.
-* 🔷 `Fase-2_Retroescavadeira/redes-de-petri/Rede_Petri_Retro.hps` — Modelagem da Rede de Petri Lugar-Transição no software **HPSim**.
+* 🔷 `Fase-2_Retroescavadeira/redes-de-petri/Rede_Petri_Retro.hps` — Modelagem da Rede de Petri Lugar-Transição inicial no software **HPSim**.
 * 🎨 `Fase-2_Retroescavadeira/redes-de-petri/Rede_Petri_Escavadeira_Final_colorida.cpn` — Modelagem da Rede de Petri Colorida no software **CPN Tools**.
+* 🏁 `Fase-2_Retroescavadeira/wokwi-esp32/Rede_Petri_Robo_Retro_v6_HPSim.pnml` — **Rede de Petri final (v6 / PNML)** modelada após a conclusão do protótipo físico e do firmware ESP32.
 
 ### Etapa 1: Rede de Petri Lugar-Transição e Álgebra Linear (HPSim + Python)
 
@@ -254,6 +256,13 @@ fun maxTime(tE, durE, tG, durG) = Int.max(tE + durE, tG + durG);
 5. **Transição `>D` — Sincronização Temporal:** `maxTime(3, 5, 3, 4) = 8` → `("C1", DESPEJAR, [CIL_CONCHA], 2, 8)`
 6. **Transição `>Fim` — Encerramento:** `("C1", FIM, [NSA], 0, 10)`
 
+### Etapa 3: Rede de Petri Final do Protótipo (`Rede_Petri_Robo_Retro_v6_HPSim.pnml`)
+
+Modelagem Lugar-Transição em formato PNML (**14 lugares** e **16 transições**) representando fielmente a máquina de estados implementada no firmware final (`v6`) do ESP32:
+
+* **Marcação inicial:** `P0_PARADO = 1`, `P2_SELEC_TRAS = 1` (lança traseira ativa por padrão) e `P13_R_RODAS = 1` (recurso compartilhado das rodas).
+* **Modos de operação:** alternância de lança (`T0_CMD_H_FRENTE`, `T0_CMD_J_TRAS`), deslocamento manual com *watchdog* (`P3_MANUAL_RODAS` / `T2_STOP_TIMEOUT`), ajuste incremental de braço (`P4_MANUAL_BRACO`), macros únicas (`P12_ACAO_UNICA` para `E`, `D`, `N`, `T`) e ciclo automático temporizado (`P5` a `P11`, com etapas de `600 ms`, `1000 ms` e `1200 ms`) com exclusão mútua sobre `P13_R_RODAS` durante o giro de ida e volta.
+
 ---
 
 ## 🎮 Simulação Wokwi — Arduino Nano (4-DOF)
@@ -293,7 +302,7 @@ Arquivos em `Fase-2_Retroescavadeira/wokwi-arduino-nano/`: `retroescavadeira.ino
 ## ⚡ Simulação Wokwi — ESP32 (6 servos)
 
 * **Link do projeto:** https://wokwi.com/projects/483713730777584641
-* **Arquivos:** `Fase-2_Retroescavadeira/wokwi-esp32/` (`sketch.ino`, `diagram.json`, `libraries.txt`, `captura-simulacao.png`).
+* **Arquivos:** `Fase-2_Retroescavadeira/wokwi-esp32/` (`sketch.ino`, `diagram.json`, `libraries.txt`, `captura-simulacao.png`, `Rede_Petri_Robo_Retro_v6_HPSim.pnml`).
 
 ![Circuito da simulação no Wokwi com ESP32](Fase-2_Retroescavadeira/wokwi-esp32/captura-simulacao.png)
 
